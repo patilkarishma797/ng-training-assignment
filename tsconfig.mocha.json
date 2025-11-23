@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/mocha",
+    "module": "commonjs",
+    "target": "es2018",
+    "types": ["mocha", "node"],
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts", "src/tests/**/*.ts"]
+}

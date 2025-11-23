@@ -1,0 +1,10 @@
+{
+    "require": [
+        "ts-node/register/transpile-only",
+        "source-map-support/register",
+        "src/tests/mocha.setup.ts"
+    ],
+    "extension": ["ts"],
+    "spec": "src/tests/**/*.spec.ts",
+    "recursive": true
+}

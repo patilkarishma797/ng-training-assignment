@@ -1,0 +1,253 @@
+/* Custom Card */
+
+.custom-task-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(124, 92, 255, 0.06), rgba(36, 215, 178, 0.03));
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+}
+
+
+/* Status Pills */
+
+.status-pill.complete .slds-pill__label {
+    background: linear-gradient(90deg, #2ecc71, #0fb07b);
+    color: #042218;
+    padding: 6px 10px;
+    border-radius: 999px;
+}
+
+.status-pill.in-progress .slds-pill__label {
+    background: linear-gradient(90deg, #34a0ff, #7c5cff);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+}
+
+.status-pill.pending .slds-pill__label {
+    background: linear-gradient(90deg, #ffb020, #ff6b20);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+}
+
+
+/* Priority Badges */
+
+.priority-high {
+    background: linear-gradient(90deg, #ff6b6b, #ff3b6b);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.priority-normal {
+    background: linear-gradient(90deg, #7c5cff, #6a9cff);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.priority-low {
+    background: linear-gradient(90deg, #8bf5c6, #24d7b2);
+    color: #062022;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+
+/* Table Hover */
+
+.slds-table tbody tr {
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.slds-table tbody tr:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(2, 6, 23, 0.08);
+}
+
+
+/* Modal */
+
+.slds-modal__container {
+    max-width: 680px;
+    border-radius: 12px;
+}
+
+
+/* Add User */
+
+.add-user {
+    color: #6666df;
+    font-size: 13px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.full-card {
+    margin-top: 52px;
+}
+
+
+/* Responsive */
+
+
+/* Tablet: ≤992px */
+
+@media (max-width: 992px) {
+    .full-card {
+        margin-top: 25px;
+    }
+    .slds-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .slds-page-header__action {
+        width: 100%;
+        margin-top: -24px;
+    }
+    .custom-task-card {
+        padding: 12px;
+    }
+    .slds-scrollable_x {
+        overflow-x: auto !important;
+    }
+    .slds-media {
+        display: grid;
+    }
+    .slds-media .slds-page-header__row {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+
+/* Tablet/Mobile: ≤768px */
+
+@media (max-width: 768px) {
+    .full-card {
+        margin-top: 25px;
+    }
+    .slds-page-header__action .slds-grid {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+    .slds-input,
+    .slds-button_brand,
+    .slds-button_neutral {
+        width: 100%;
+        text-align: center;
+    }
+    footer .slds-grid {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
+
+/* Mobile: ≤640px - Table → Card */
+
+@media (max-width: 640px) {
+    /* Hide table header */
+    .slds-table thead {
+        display: none !important;
+    }
+    .total-tasks {
+        margin-top: 30px
+    }
+    /* Convert table rows to cards */
+    .slds-table,
+    .slds-table tbody,
+    .slds-table tr,
+    .slds-table td {
+        // display: block !important;
+        width: 100% !important;
+        // padding: 0 !important;
+        border: none !important;
+    }
+    .slds-table tr {
+        background: #fff;
+        margin-bottom: 16px;
+        padding: 12px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(2, 6, 23, 0.08);
+        color: #16325c;
+    }
+    .slds-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 8px;
+        border-bottom: 1px solid #eee;
+    }
+    .slds-table td:last-child {
+        border-bottom: none;
+    }
+    /* Add labels before each td */
+    .slds-table td:nth-child(1)::before {
+        content: "Sr No.";
+    }
+    .slds-table td:nth-child(2)::before {
+        content: "Assigned To";
+    }
+    .slds-table td:nth-child(3)::before {
+        content: "Status";
+    }
+    .slds-table td:nth-child(4)::before {
+        content: "Due Date";
+    }
+    .slds-table td:nth-child(5)::before {
+        content: "Priority";
+    }
+    .slds-table td:nth-child(6)::before {
+        content: "Comments";
+    }
+    .slds-table td:nth-child(7)::before {
+        content: "Actions";
+    }
+    .slds-table td::before {
+        font-weight: 600;
+        color: #586069;
+        flex: 1;
+        text-align: left;
+        padding-right: 10px;
+    }
+    .status-pill .slds-pill__label,
+    .priority-high,
+    .priority-normal,
+    .priority-low {
+        font-size: 12px !important;
+        padding: 4px 8px !important;
+    }
+}
+
+
+/* Small Mobile: ≤480px */
+
+@media (max-width: 480px) {
+    .slds-page-header {
+        text-align: center;
+    }
+    .slds-page-header__action .slds-grid {
+        align-items: center;
+    }
+    .custom-task-card {
+        padding: 8px;
+    }
+    .slds-grid {
+        margin-top: 25px;
+    }
+    .slds-form-element {
+        width: 100%;
+    }
+    .slds-modal__container {
+        width: 95% !important;
+    }
+    .slds-modal__footer .slds-button {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
